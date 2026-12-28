@@ -1,0 +1,149 @@
+{
+ "anims": {
+  "WraithMage_Idle": {
+   "start": 1,
+   "end": 49,
+   "impact": -1
+  },
+  "WraithMage_Walk": {
+   "start": 1,
+   "end": 41,
+   "impact": -1
+  },
+  "WraithMage_Cast": {
+   "start": 1,
+   "end": 50,
+   "impact": 18
+  },
+  "WraithMage_Hit": {
+   "start": 1,
+   "end": 16,
+   "impact": -1
+  },
+  "WraithMage_Stagger": {
+   "start": 1,
+   "end": 36,
+   "impact": -1
+  },
+  "WraithMage_Death": {
+   "start": 1,
+   "end": 40,
+   "impact": -1
+  }
+ },
+ "fps": 30,
+ "materials": [
+  {
+   "name": "Wr_Cloak",
+   "color": [
+    0.045,
+    0.05,
+    0.065
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "name": "Wr_Cloth",
+   "color": [
+    0.095,
+    0.11,
+    0.14
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "name": "Wr_Void",
+   "color": [
+    0.005,
+    0.005,
+    0.008
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "name": "Wr_Eye",
+   "color": [
+    0.8,
+    0.4,
+    1.0
+   ],
+   "emission": [
+    0.8,
+    0.4,
+    1.0
+   ],
+   "emissionStrength": 7.0
+  },
+  {
+   "name": "Wr_Bone",
+   "color": [
+    0.52,
+    0.55,
+    0.52
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "name": "Wr_Wisp",
+   "color": [
+    0.1,
+    0.22,
+    0.3
+   ],
+   "emission": [
+    0.2,
+    0.5,
+    0.7
+   ],
+   "emissionStrength": 1.2
+  },
+  {
+   "name": "Wr_Staff",
+   "color": [
+    0.1,
+    0.07,
+    0.05
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "name": "Wr_Orb",
+   "color": [
+    0.5,
+    0.2,
+    1.0
+   ],
+   "emission": [
+    0.55,
+    0.2,
+    1.0
+   ],
+   "emissionStrength": 6.0
+  }
+ ]
+}

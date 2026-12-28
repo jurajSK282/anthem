@@ -5,6 +5,7 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     public float maxHealth = 100f;
+    public bool invulnerable;               // test station: god mode
 
     public float Current { get; private set; }
     public bool IsDead => Current <= 0f;
@@ -31,7 +32,7 @@ public class Health : MonoBehaviour
     public void TakeDamage(float amount, Vector3 sourcePosition, float knockback = 0f)
     {
         Init();
-        if (IsDead || amount <= 0f) return;
+        if (IsDead || amount <= 0f || invulnerable) return;
 
         Current = Mathf.Max(0f, Current - amount);
         OnDamaged?.Invoke(amount, sourcePosition, knockback);

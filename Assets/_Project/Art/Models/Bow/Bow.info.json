@@ -1,0 +1,139 @@
+{
+ "anims": {
+  "Bow_Idle": {
+   "start": 1,
+   "end": 31,
+   "impact": -1
+  },
+  "Bow_Draw": {
+   "start": 1,
+   "end": 30,
+   "impact": -1
+  },
+  "Bow_Overdraw": {
+   "start": 1,
+   "end": 45,
+   "impact": -1
+  },
+  "Bow_Loose": {
+   "start": 1,
+   "end": 14,
+   "impact": -1
+  }
+ },
+ "fps": 30,
+ "materials": [
+  {
+   "name": "Bow_Wood",
+   "color": [
+    0.17,
+    0.1,
+    0.06
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "name": "Bow_Leather",
+   "color": [
+    0.09,
+    0.06,
+    0.04
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "name": "Bow_Metal",
+   "color": [
+    0.24,
+    0.21,
+    0.19
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "name": "Bow_String",
+   "color": [
+    0.7,
+    0.65,
+    0.52
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "name": "Bow_Ember",
+   "color": [
+    1.0,
+    0.42,
+    0.1
+   ],
+   "emission": [
+    1.0,
+    0.38,
+    0.08
+   ],
+   "emissionStrength": 3.0
+  },
+  {
+   "name": "Arrow_Shaft",
+   "color": [
+    0.3,
+    0.2,
+    0.12
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "name": "Arrow_Head",
+   "color": [
+    0.35,
+    0.32,
+    0.3
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  },
+  {
+   "name": "Arrow_Fletch",
+   "color": [
+    0.12,
+    0.07,
+    0.06
+   ],
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0.0
+  }
+ ]
+}

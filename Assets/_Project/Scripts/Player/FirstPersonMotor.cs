@@ -43,9 +43,12 @@ public class FirstPersonMotor : MonoBehaviour
     public float landRecover = 9f;
 
     // Hooks for your stamina/combat scripts
+    public bool lockMovement;                          // set by weapons (e.g. bow power shot): no walking, jumping or dashing
+    public float fovScale = 1f;                        // weapons can zoom the camera by scaling the field of view
     public Func<bool> canDash;                         // return false to block a dash (e.g. no stamina)
     public event Action OnDash;
     public event Action OnJump;
+    public event Action<float> OnFootstep;             // fired exactly when the camera bob hits the ground; passes speed
     public event Action<float> OnLand;                 // passes landing speed
 
     public bool IsDashing => dashTimer > 0f;
@@ -90,6 +93,7 @@ public class FirstPersonMotor : MonoBehaviour
         // ---- Input ----
         float x = (kb.dKey.isPressed ? 1f : 0f) - (kb.aKey.isPressed ? 1f : 0f);
         float z = (kb.wKey.isPressed ? 1f : 0f) - (kb.sKey.isPressed ? 1f : 0f);
+        if (lockMovement) { x = 0f; z = 0f; }
         Vector3 wish = Vector3.ClampMagnitude(transform.right * x + transform.forward * z, 1f);
         bool hasInput = wish.sqrMagnitude > 0.001f;
         bool sprinting = kb.leftShiftKey.isPressed && z > 0f;   // sprint only when moving forward-ish
@@ -110,7 +114,7 @@ public class FirstPersonMotor : MonoBehaviour
 
         // ---- Jump (coyote time + input buffer) ----
         coyoteCounter = grounded ? coyoteTime : coyoteCounter - dt;
-        bufferCounter = kb.spaceKey.wasPressedThisFrame ? jumpBuffer : bufferCounter - dt;
+        bufferCounter = (kb.spaceKey.wasPressedThisFrame && !lockMovement) ? jumpBuffer : bufferCounter - dt;
 
         if (grounded && fall < 0f) fall = -2f;
 
@@ -124,7 +128,7 @@ public class FirstPersonMotor : MonoBehaviour
 
         // ---- Dash ----
         dashCooldownTimer -= dt;
-        if (kb[dashKey].wasPressedThisFrame && !IsDashing && dashCooldownTimer <= 0f
+        if (!lockMovement && kb[dashKey].wasPressedThisFrame && !IsDashing && dashCooldownTimer <= 0f
             && (grounded || airDashesLeft > 0)
             && (canDash == null || canDash()))
         {
@@ -172,8 +176,13 @@ public class FirstPersonMotor : MonoBehaviour
         float planarSpeed = planar.magnitude;
         float bobTarget = (grounded && !IsDashing) ? Mathf.Clamp01(planarSpeed / walkSpeed) : 0f;
         bobBlend = Mathf.MoveTowards(bobBlend, bobTarget, 6f * dt);
-        bobTime += planarSpeed * dt * bobFrequency;
-        float bob = Mathf.Sin(bobTime * Mathf.PI) * bobAmount * bobBlend;
+        int prevStep = Mathf.FloorToInt(bobTime);
+        // slow, heavy stride: ~1.9 m per step when walking (about 2 steps/s), longer when sprinting (about 2.7 steps/s)
+        float stepLen = Mathf.Lerp(1.9f, 2.4f, Mathf.InverseLerp(walkSpeed, sprintSpeed, planarSpeed));
+        bobTime += planarSpeed * dt / stepLen;
+        // camera drops at the moment of every footfall (bobTime = whole number) and rises between them
+        float bob = (Mathf.Abs(Mathf.Sin(bobTime * Mathf.PI)) * 2f - 1f) * bobAmount * bobBlend;
+        if (Mathf.FloorToInt(bobTime) != prevStep && bobBlend > 0.3f && grounded && !IsDashing) OnFootstep?.Invoke(planarSpeed);
 
         landDip = Mathf.Lerp(landDip, 0f, landRecover * dt);
 
@@ -182,7 +191,7 @@ public class FirstPersonMotor : MonoBehaviour
 
         if (cam != null)
         {
-            float targetFov = baseFov + (IsDashing ? dashFovKick : (sprinting && hasInput ? sprintFovKick : 0f));
+            float targetFov = (baseFov + (IsDashing ? dashFovKick : (sprinting && hasInput ? sprintFovKick : 0f))) * fovScale;
             cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, targetFov, fovLerp * dt);
         }
     }
